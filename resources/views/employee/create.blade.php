@@ -29,20 +29,20 @@
                   @csrf
                     <div class="row card-body col-12">
                         <div class="form-group col-6">
-                          <label for="exampleInputPassword1">Lastname</label>
-                          <input type="text" class="form-control g-2" id="lname" name="lname" placeholder="Enter your Lastname" require>
+                          <label for="exampleInputPassword1">FirstName</label>
+                          <input type="text" class="form-control g-2" id="first_name" name="first_name" placeholder="Enter your First Name" required>
+                          @error('first_name') <span class="text-danger">{{$message}}</span>@enderror
                         </div>
                         <div class="form-group col-6">
                           <label for="exampleInputPassword1">Middlename</label>
-                          <input type="text" class="form-control g-2" id="midname" name="mname" placeholder="Enter your Middlename" require>
+                          <input type="text" class="form-control g-2" id="middle_name" name="middle_name" placeholder="Enter your Middlename" required>
+                        @error('middle_name') <span class="text-danger">{{$message}}</span> @enderror  
                         </div>
-                        @error('lname') <span class="text-danger">{{$message}}</span>@enderror
-                        @error('midname') <span class="text-danger">{{$message}}</span> @enderror  
                         <div class="form-group col-12">
-                          <label for="exampleInputPassword1">FirstName</label>
-                          <input type="text" class="form-control" id="fname" name="fname" placeholder="Enter your First Name">
+                          <label for="exampleInputPassword1">LastName</label>
+                          <input type="text" class="form-control" id="last_name" name="last_name" placeholder="Enter your Last Name">
                         </div>
-                          @error('fname') <span class="text-danger">{{$message}}</span> @enderror
+                          @error('last_name') <span class="text-danger">{{$message}}</span> @enderror
                         <div class="form-group col-12">
                           <label for="exampleInputPassword1">Address</label>
                           <input type="text" class="form-control" id="address" name="address" placeholder="House No. Street Name, Brgy, City">
@@ -50,10 +50,12 @@
                           @error('address') <div class="text-danger">{{ $message }}</div> @enderror
                         <div class="form-group col-6">
                           <label for="exampleInputPassword1">Date of Birth</label>
-                          <input type="date" class="form-control" id="dob" name="dob" placeholder="YYYY-MM-DD"> <br>
-                          @error('dob') <div class="text-danger">{{ $message }}</div> @enderror
+                          <input type="date" class="form-control" id="date_of_birth" name="date_of_birth" placeholder="YYYY-MM-DD"> <br>
+                          @error('date_of_birth') <div class="text-danger">{{ $message }}</div> @enderror
                         </div>
                         <div class="form-group col-6">
+                          <label for="exampleInputPassword1">Contact No</label>
+                          <input type="text" class="form-control" id="contact_no" name="contact_no" placeholder="Enter your Contact No">
                         </div>
                         <button type="submit" class="btn btn-success col-6 m-auto">Submit Student Record</button>
                       </div>

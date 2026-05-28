@@ -26,7 +26,11 @@ Route::middleware('auth')->group(function () {
     // Employee routes
     Route::get('employee', [\App\Http\Controllers\employeecontroller::class, 'index'])->name('employee.index');
 
-
+    // eto yung sa may employee for its create, store, edit, update, delete
+    Route::get('employee/create', [\App\Http\Controllers\employeecontroller::class, 'create'])->name('employee.create');
+    Route::post('employee', [\App\Http\Controllers\employeecontroller::class, 'store'])->name('employee.store');
+    
+    
     Route::get('employee/(id)/edit', [\App\Http\Controllers\employeecontroller::class, 'edit'])->name('employee.edit');
     Route::put('employee/(id)/edit', [\App\Http\Controllers\employeecontroller::class, 'update'])->name('employee.update');
     Route::delete('employee/(id)/delete', [\App\Http\Controllers\employeecontroller::class, 'destroy'])->name('employee.delete');
@@ -35,4 +39,6 @@ Route::middleware('auth')->group(function () {
     //Profile routes
     Route::get('profile', [\App\Http\Controllers\ProfileController::class, 'show'])->name('profile.show');
     Route::put('profile', [\App\Http\Controllers\ProfileController::class, 'update'])->name('profile.update');
+
+    
 });
