@@ -1,5 +1,4 @@
 <?php
-
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\employeecontroller;
 
@@ -27,10 +26,10 @@ Route::middleware('auth')->group(function () {
     // Employee routes
     Route::get('employee', [\App\Http\Controllers\employeecontroller::class, 'index'])->name('employee.index');
 
-    
 
-
-
+    Route::get('employee/(id)/edit', [\App\Http\Controllers\employeecontroller::class, 'edit'])->name('employee.edit');
+    Route::put('employee/(id)/edit', [\App\Http\Controllers\employeecontroller::class, 'update'])->name('employee.update');
+    Route::delete('employee/(id)/delete', [\App\Http\Controllers\employeecontroller::class, 'destroy'])->name('employee.delete');
 
 
     //Profile routes
